@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ukon Guide / Marina Soicher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Same look as the Product Resource Guide hub (styles trimmed to what this page uses). */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pearl: #FAF8F5;
+    --pearl-deep: #F2EDE5;
+    --pearl-warm: #ECE4D4;
+    --cacao: #2E1B14;
+    --cacao-soft: #4A3329;
+    --cacao-muted: #7A6359;
+    --espresso: #180D00;
+    --sky: #ABCDDD;
+    --sky-light: #DCE9F0;
+    --sky-deep: #7FA8BD;
+    --honey: #CEA435;
+    --honey-light: #F2E5BE;
+    --honey-deep: #A8851F;
+    --rule: #DDD2BF;
+  }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--cacao);
+    background: var(--pearl);
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 64px 80px;
+  }
+
+  @media print {
+    body { padding: 36px; font-size: 13px; background: #fff; }
+    .callout, .code-block, .script { page-break-inside: avoid; }
+  }
+
+  /* COVER */
+  .cover { text-align: center; padding: 44px 0 20px; margin-bottom: 20px; position: relative; }
+  .cover::after { content: ""; display: block; width: 80px; height: 1px; background: var(--sky-deep); margin: 16px auto 0; }
+  .cover .eyebrow { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--honey-deep); margin-bottom: 24px; font-weight: 500; }
+  .cover h1 { font-family: 'Forum', Georgia, serif; font-size: 58px; font-weight: 400; color: var(--cacao); line-height: 1.05; letter-spacing: 1px; margin-bottom: 20px; text-transform: uppercase; }
+  .cover .version { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--honey-deep); border: 1px solid var(--honey-deep); padding: 5px 16px; border-radius: 100px; margin-bottom: 22px; font-weight: 500; }
+  .cover .byline { font-family: 'Montserrat', sans-serif; font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--cacao-soft); margin-bottom: 22px; font-weight: 500; }
+  .cover .subtitle { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: var(--cacao-soft); margin: 0 auto 24px; font-style: italic; font-weight: 300; max-width: 560px; line-height: 1.5; }
+
+  /* HOW TO USE NOTE */
+  .device-note { background: var(--honey-light); border: 1px solid var(--honey); border-radius: 4px; padding: 18px 22px; margin: 0 0 28px; display: flex; gap: 16px; align-items: flex-start; }
+  .device-note-icon { font-size: 24px; line-height: 1; flex-shrink: 0; padding-top: 2px; }
+  .device-note-body strong { display: block; font-family: 'Forum', serif; font-size: 17px; font-weight: 400; color: var(--cacao); margin-bottom: 6px; letter-spacing: 0.2px; }
+  .device-note-body p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--cacao-soft); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .device-note-body p + p { margin-top: 8px; }
+
+  /* TOC */
+  .toc { background: #FFFFFF; border: 1px solid var(--rule); border-radius: 4px; padding: 28px 36px; margin: 0 0 48px; position: relative; }
+  .toc::before { content: ""; position: absolute; top: -1px; left: 24px; width: 60px; height: 3px; background: var(--sky); }
+  .toc h3 { font-family: 'Montserrat', sans-serif; margin: 0 0 16px; font-size: 11px; color: var(--sky-deep); text-transform: uppercase; letter-spacing: 3.5px; font-weight: 600; }
+  .toc ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 36px; }
+  .toc li { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; color: var(--cacao); margin-bottom: 6px; line-height: 1.4; display: flex; gap: 14px; break-inside: avoid; }
+  .toc li .num { font-family: 'Montserrat', sans-serif; color: var(--honey-deep); font-weight: 600; font-size: 11px; letter-spacing: 1px; min-width: 26px; padding-top: 3px; }
+  .toc li a { color: inherit; text-decoration: none; font-weight: 400; }
+  .toc li a:hover { color: var(--sky-deep); }
+
+  /* TYPOGRAPHY */
+  h2 { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--sky-deep); margin: 48px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); font-weight: 600; }
+  h3 { font-family: 'Forum', Georgia, serif; font-size: 28px; font-weight: 400; color: var(--cacao); margin: 28px 0 10px; line-height: 1.3; letter-spacing: 0.5px; }
+  h4 { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--cacao); text-transform: uppercase; letter-spacing: 1.5px; margin: 18px 0 8px; }
+  p { margin-bottom: 12px; color: var(--cacao); font-size: 16px; }
+  ul, ol { padding-left: 24px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; font-size: 15px; line-height: 1.65; color: var(--cacao); }
+  strong { color: var(--cacao); font-weight: 600; }
+  em { color: var(--cacao-soft); font-style: italic; }
+  .link-group a, p a, li a { color: var(--sky-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .link-group { margin: 18px 0 8px; }
+  .link-group h4 { margin-bottom: 8px; }
+  .link-group ul { padding-left: 22px; margin: 0; }
+  .link-group li { margin-bottom: 4px; }
+
+  /* CALLOUTS */
+  .callout { border-left: 2px solid var(--sky-deep); background: var(--sky-light); padding: 18px 22px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+  .callout.honey { border-left-color: var(--honey-deep); background: var(--honey-light); }
+  .callout.cacao { border-left-color: var(--cacao); background: var(--pearl-deep); }
+  .callout > strong:first-child { font-family: 'Montserrat', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--sky-deep); display: block; margin-bottom: 8px; font-weight: 600; }
+  .callout.honey > strong:first-child { color: var(--honey-deep); }
+  .callout.cacao > strong:first-child { color: var(--cacao); }
+  .callout p { margin: 0; font-size: 15px; line-height: 1.65; font-family: 'Cormorant Garamond', serif; }
+  .callout p + p { margin-top: 10px; }
+  .callout ul { margin: 0; }
+  .callout li { font-size: 15px; }
+
+  /* SCRIPTS (what to say) */
+  .script { background: #FFFFFF; border: 1px solid var(--rule); border-left: 3px solid var(--sky-deep); border-radius: 0 4px 4px 0; padding: 16px 22px; margin: 14px 0; }
+  .script .script-label { font-family: 'Montserrat', sans-serif; font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--sky-deep); font-weight: 600; margin-bottom: 6px; }
+  .script.personal { border-left-color: var(--honey-deep); }
+  .script.personal .script-label { color: var(--honey-deep); }
+  .script p { margin: 0; font-size: 16px; font-style: italic; color: var(--cacao); }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 22px; font-family: 'Cormorant Garamond', serif; font-size: 15px; }
+  th { background: var(--cacao); color: var(--pearl); padding: 13px 18px; text-align: left; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase; }
+  td { padding: 14px 18px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.6; background: #FFFFFF; }
+  tr:nth-child(even) td { background: var(--pearl-deep); }
+
+  /* NEXT-STEP CARD */
+  .next-step { background: var(--espresso); color: var(--pearl); border-radius: 4px; padding: 32px 36px; margin: 36px 0; }
+  .next-step .label { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--honey); margin-bottom: 18px; font-weight: 600; }
+  .next-step h3 { font-family: 'Forum', serif; color: var(--pearl); font-size: 34px; margin: 0 0 14px; font-weight: 400; letter-spacing: 0.5px; line-height: 1.15; }
+  .next-step p { color: #DDD2BF; font-size: 16px; line-height: 1.7; margin-bottom: 14px; font-family: 'Cormorant Garamond', serif; }
+  .next-step a { color: var(--honey); }
+
+  /* FOOTER */
+  .footer { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--rule); text-align: center; }
+  .footer-meta { font-family: 'Montserrat', sans-serif; font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--cacao-muted); margin-top: 10px; }
+
+  @media (max-width: 700px) {
+    body { padding: 24px 18px 60px; }
+    .cover { padding: 24px 0 16px; margin-bottom: 16px; }
+    .cover .eyebrow { font-size: 10px; letter-spacing: 3px; margin-bottom: 18px; }
+    .cover h1 { font-size: 36px; letter-spacing: 0.5px; line-height: 1.1; margin-bottom: 16px; }
+    .cover .version { font-size: 9px; letter-spacing: 2.5px; margin-bottom: 18px; }
+    .cover .byline { font-size: 10px; letter-spacing: 2px; margin-bottom: 16px; }
+    .cover .subtitle { font-size: 17px; margin-bottom: 18px; line-height: 1.45; }
+    .device-note { padding: 14px 16px; flex-direction: column; gap: 8px; }
+    .toc { padding: 22px 22px; margin-bottom: 36px; }
+    .toc ol { columns: 1; }
+    .toc li { font-size: 15px; gap: 10px; margin-bottom: 8px; }
+    h2 { font-size: 10px; letter-spacing: 3px; margin: 36px 0 14px; }
+    h3 { font-size: 22px; margin: 22px 0 8px; }
+    h4 { font-size: 11.5px; }
+    p { font-size: 15.5px; }
+    .callout { padding: 14px 16px; margin: 16px 0; }
+    .script { padding: 14px 16px; }
+    table { font-size: 14px; }
+    th { padding: 10px 12px; font-size: 9.5px; letter-spacing: 1.2px; }
+    td { padding: 11px 12px; line-height: 1.5; }
+    .next-step { padding: 24px 22px; margin: 28px 0; }
+    .next-step h3 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     UKON GUIDE (team-facing), part of the Product Resource Guide.
+     Naomi's ask 12/7 (thread 1796682943.441909), built from her two
+     files "Enagic Product Guide.md" + "Enagic Product Resources.md".
+     Her answers 12/8: Ukon is the main section with Supplement, Tea,
+     Soap, and Kangen Beaute as sub sections; team guide only; no prices
+     (tax calculator in the back office); no packages; first-person
+     lines marked "only if it's true for you" + journal prompts; broken
+     DD e-store link cut. Ukon presentation PDF left out until she decides.
+     v1.0 (2026-12-08): first draft for Naomi's review. Not linked from
+     the hub or the Go To Guide yet.
+============================================================ -->
+
+<div class="cover">
+  <div class="eyebrow">Product Resource Guide</div>
+  <h1>Ukon Guide</h1>
+  <div class="version">v1.0 &middot; Draft</div>
+  <div class="byline">By Marina Soicher</div>
+  <p class="subtitle">Turmeric from Enagic's own farms in Okinawa, in four forms: the supplement, the tea, the soap, and the new Kangen Beaut&eacute; skincare. Here's what each one is and how to talk about it with your leads.</p>
+</div>
+
+<div class="device-note">
+  <div class="device-note-icon">&#9733;</div>
+  <div class="device-note-body">
+    <strong>How to use this guide</strong>
+    <p>This page is for you, the team member. Read it so you can answer questions with confidence. The research links are for your own learning, and they're about turmeric and the ingredients in general, not Enagic's products. Preview any video before you send it to a lead.</p>
+    <p>We don't make medical claims. Enagic's own pages say these products aren't meant to diagnose, treat, cure, or prevent disease, and breaking that puts your distributor ID at risk. Talk about what the ingredient is known for, what the product is made to do, and how it feels to use it.</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h3>What's Inside</h3>
+  <ol>
+    <li><span class="num">01</span> <a href="#supplement">Ukon Supplement</a></li>
+    <li><span class="num">02</span> <a href="#tea">Ukon Tea</a></li>
+    <li><span class="num">03</span> <a href="#soap">Ukon &amp; Honey Soap</a></li>
+    <li><span class="num">04</span> <a href="#beaute">Kangen Beaut&eacute;</a></li>
+    <li><span class="num">05</span> <a href="#your-story">Your own Ukon story</a></li>
+  </ol>
+</div>
+
+<div class="callout honey">
+  <strong>Prices and countries</strong>
+  <p>Prices change, so they aren't on this page. For current prices, use the tax calculator in your Enagic back office.</p>
+  <p>Ukon Tea and the Ukon &amp; Honey Soap are sold in the US but not in every country. If your lead lives outside the US, check their country's section in the <a href="https://marinasoicher.github.io/go-to-resource-guide/submitting-a-sale-guide/" target="_blank" rel="noopener noreferrer">Submitting a Sale Guide</a> before you offer them.</p>
+</div>
+
+
+<h2 id="supplement">01 / Ukon Supplement</h2>
+
+<h3>What it is</h3>
+<p>Kangen Ukon is a turmeric softgel made from Okinawan turmeric ("Ukon" is Japanese for turmeric).</p>
+
+<h3>How it works</h3>
+<ul>
+  <li><strong>Two kinds of turmeric:</strong> Spring Ukon and Autumn Ukon, grown for Enagic in the Yanbaru region of Okinawa. Enagic says about 270 contract farmers grow it under pesticide-free agreements.</li>
+  <li><strong>The Kangen Water tie-in:</strong> the roots are washed with Strong Kangen Water and Strong Acidic Water at Enagic's Ukon factory.</li>
+  <li><strong>What's in it (US label, 5 softgels):</strong> 600 mg turmeric root, 50 mg turmeric root oil, plus olive, perilla seed, flaxseed, and evening primrose oils, plus vitamins C, E, B1, B2, B12, niacin, and folate.</li>
+  <li><strong>Serving:</strong> 5 softgels a day. 100 softgels is a 20-day supply.</li>
+  <li><strong>How people buy it:</strong> a 4-month auto-ship (DD) or a 12-month program (Sigma).</li>
+</ul>
+
+<h3>The research vs. what Enagic says</h3>
+<h4>What the research says (about curcumin, the main compound in turmeric)</h4>
+<ul>
+  <li>Curcumin is studied mostly for its antioxidant and anti-inflammatory effects.</li>
+  <li>The strongest human evidence is for joint comfort, from standardized extracts taken for 8 to 12 weeks. It's also been studied for exercise recovery and metabolic health.</li>
+  <li>Curcumin absorbs poorly on its own. It dissolves in fat, which is one reason a softgel full of oils makes sense.</li>
+</ul>
+<h4>What Enagic says</h4>
+<p>Kangen Ukon is "the first supplement formulated by combining curcumin with Kangen Water." Enagic also says the oils support healthy cholesterol and blood sugar "already within the normal range."</p>
+
+<div class="callout">
+  <strong>Good to know</strong>
+  <p>The label doesn't list how much curcumin is in it, and no study has tested Kangen Ukon itself. If a lead asks, that's the true answer.</p>
+</div>
+
+<h3>How to talk about it</h3>
+
+<div class="script personal">
+  <div class="script-label">Use this only if it's true for you</div>
+  <p>"You know how everyone's talking about turmeric right now? This is turmeric grown in Okinawa, one of the places in the world known for people living really long lives. It comes in a softgel with olive oil and other plant oils, because turmeric absorbs better with fat. I take it every day alongside my water."</p>
+</div>
+
+<div class="script">
+  <div class="script-label">Say it like this</div>
+  <p>"It's the easiest add-on. If you're already drinking Kangen water, this is the daily ritual that goes with it."</p>
+</div>
+
+<div class="script personal">
+  <div class="script-label">If a lead asks "Does it help with inflammation or my joints?" (the last line only if it's true for you)</div>
+  <p>"Turmeric is one of the most researched plants out there for joints and inflammation, and I can send you a review if you want to read it yourself. I can't promise what it'll do for your body specifically. What I can tell you is why I chose this one."</p>
+</div>
+
+<div class="script">
+  <div class="script-label">A question that opens the door</div>
+  <p>"What does your morning routine look like right now?"</p>
+</div>
+
+<div class="callout cacao">
+  <strong>Don't say</strong>
+  <ul>
+    <li>"It reduces inflammation."</li>
+    <li>"It's better absorbed than other turmeric." Enagic says that, but it's never been independently tested.</li>
+    <li>"It's vegetarian." The Malaysian version contains fish oil and squalene from fish, so check the label for your country.</li>
+  </ul>
+</div>
+
+<h3>Links</h3>
+<div class="link-group">
+  <h4>Official (Enagic)</h4>
+  <ul>
+    <li><a href="https://www.enagic.com/en/products/ukon-sigma-turmeric-supplement" target="_blank" rel="noopener noreferrer">Kangen Ukon product page</a></li>
+    <li><a href="https://www.youtube.com/watch?v=xZgCYA-Vl1s" target="_blank" rel="noopener noreferrer">Kangen Ukon: Redefining Wellness</a> (video)</li>
+    <li><a href="https://www.youtube.com/@theofficialenagic" target="_blank" rel="noopener noreferrer">Enagic's official YouTube channel</a></li>
+  </ul>
+</div>
+<div class="link-group">
+  <h4>Videos from other distributors (preview before sharing)</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=tP6BQdkMXgg" target="_blank" rel="noopener noreferrer">Kangen Ukon Sigma: The Health Benefits of Turmeric</a></li>
+    <li><a href="https://www.youtube.com/watch?v=PFVWddcN9Z4" target="_blank" rel="noopener noreferrer">Kangen UKON Sigma Softgels</a></li>
+    <li><a href="https://www.youtube.com/watch?v=y1NMs-oQ20g" target="_blank" rel="noopener noreferrer">Enagic Kangen Ukon supplement review</a></li>
+    <li><a href="https://www.youtube.com/watch?v=JgF8PasOS-A" target="_blank" rel="noopener noreferrer">Ukon Turmeric, grown and processed with Kangen Water</a></li>
+  </ul>
+</div>
+<div class="link-group">
+  <h4>Research on curcumin (for your own learning)</h4>
+  <ul>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5664031/" target="_blank" rel="noopener noreferrer">Curcumin: A Review of Its Effects on Human Health (2017)</a>, the most-cited plain-language review</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11606848/" target="_blank" rel="noopener noreferrer">On the health effects of curcumin and its derivatives (2024 review)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9632206/" target="_blank" rel="noopener noreferrer">Curcumin for exercise performance and recovery</a></li>
+  </ul>
+</div>
+
+
+<h2 id="tea">02 / Ukon Tea</h2>
+
+<h3>What it is</h3>
+<p>A turmeric tea made from 100% organic Autumn Ukon, grown in Okinawa.</p>
+
+<h3>How it works</h3>
+<ul>
+  <li>One ingredient: autumn turmeric. No added flavors, preservatives, or coloring.</li>
+  <li>2 g tea bags. Steep in Kangen Water, hot or cold, or pour over ice.</li>
+</ul>
+
+<h3>The research vs. what Enagic says</h3>
+<p>The tea has the same curcumin research behind it as the supplement, at a lower dose. Think of it as a gentle daily ritual, not a treatment. Enagic calls it "naturally high in curcumin."</p>
+
+<h3>How to talk about it</h3>
+
+<div class="script personal">
+  <div class="script-label">Use this only if it's true for you</div>
+  <p>"It's turmeric tea, and the only ingredient is turmeric. I make it with my Kangen water, iced in the afternoon. It's the cozy version of the supplement."</p>
+</div>
+
+<div class="script">
+  <div class="script-label">A question that opens the door</div>
+  <p>"What does your morning routine look like right now?"</p>
+</div>
+
+<h3>Links</h3>
+<div class="link-group">
+  <ul>
+    <li><a href="https://www.enagic.com/en/products/ukon-sigma-turmeric-supplement" target="_blank" rel="noopener noreferrer">Enagic's Ukon page</a> (the tea is listed under the Ukon line)</li>
+    <li><a href="https://shop.enagic-my.com/product/combi-set-kangen-ukon-sigma-softgels-kangen-ukon-honey-soap/" target="_blank" rel="noopener noreferrer">Enagic Malaysia listing</a> (softgels, soap, and tea, with the tea ingredients listed)</li>
+    <li><a href="https://www.youtube.com/watch?v=4idEA4EpoJE" target="_blank" rel="noopener noreferrer">Kangen Ukon from Enagic</a> (video covering the supplement, tea, and soap)</li>
+  </ul>
+</div>
+
+
+<h2 id="soap">03 / Ukon &amp; Honey Soap</h2>
+
+<h3>What it is</h3>
+<p>A handmade bar soap with Okinawan turmeric and honey.</p>
+
+<h3>How it works</h3>
+<ul>
+  <li>Made in Japan by the traditional kettle-boiling method.</li>
+  <li><strong>Ingredients:</strong> tallow, water, coconut oil, sodium hydroxide, blackstrap powder, honey, turmeric root oil, shikuwasa (an Okinawan citrus), jojoba oil, and tea tree oil.</li>
+</ul>
+
+<h3>The research vs. what Enagic says</h3>
+<h4>What the research says</h4>
+<p>Reviews of turmeric on skin show early but promising results, mostly for specific skin conditions. Topical curcumin has a strong safety record in the studies.</p>
+<h4>What Enagic says</h4>
+<p>It helps "revitalize and nourish the skin, promoting a more youthful and healthier looking skin."</p>
+
+<h3>How to talk about it</h3>
+
+<div class="script">
+  <div class="script-label">Say it like this</div>
+  <p>"It's a handmade soap from Japan with turmeric and honey, which have both been used on skin forever. It's a nice little intro to the Ukon line if someone isn't ready for the supplement."</p>
+</div>
+
+<div class="callout cacao">
+  <strong>Don't say</strong>
+  <ul>
+    <li>"Vegan" or "plant-based." Some resellers call it that, but the first ingredient is tallow, which is animal fat.</li>
+  </ul>
+</div>
+
+<h3>Links</h3>
+<div class="link-group">
+  <h4>Official (Enagic)</h4>
+  <ul>
+    <li><a href="https://shop.enagic-my.com/product/combi-set-kangen-ukon-sigma-softgels-kangen-ukon-honey-soap/" target="_blank" rel="noopener noreferrer">Enagic Malaysia listing</a> (full soap ingredients)</li>
+    <li><a href="https://www.youtube.com/watch?v=4idEA4EpoJE" target="_blank" rel="noopener noreferrer">Kangen Ukon from Enagic</a> (video, covers the soap)</li>
+  </ul>
+</div>
+<div class="link-group">
+  <h4>Research on turmeric and curcumin on skin (for your own learning)</h4>
+  <ul>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/27213821/" target="_blank" rel="noopener noreferrer">Effects of Turmeric on Skin Health: A Systematic Review (2016)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/38008088/" target="_blank" rel="noopener noreferrer">Clinical studies on topical curcumin (2023)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6770633/" target="_blank" rel="noopener noreferrer">Potential of curcumin in skin disorders</a></li>
+  </ul>
+</div>
+
+
+<h2 id="beaute">04 / Kangen Beaut&eacute;</h2>
+
+<h3>What it is</h3>
+<p>Enagic's new skincare line (launched June 2026), called the Timeless Radiance Collection. It's a 3-step routine made with Kangen Water and Okinawan Ukon.</p>
+
+<div class="callout">
+  <strong>Not the same thing</strong>
+  <p>"Kangen Beauty Water" is the 6.0 pH water from the K8, and YouTube is full of videos about it. Kangen Beaut&eacute; is this skincare line. Keep them separate when you talk about them and when you share videos.</p>
+</div>
+
+<h3>How it works</h3>
+<p>The base is Kangen Water at pH 5.5, which is close to the skin's natural pH.</p>
+
+<table>
+  <tr><th>Step</th><th>Product</th><th>What it does</th><th>Key ingredients</th></tr>
+  <tr><td>1</td><td><strong>First Light Essence</strong></td><td>Prepares and hydrates</td><td>5 types of hyaluronic acid, curcumin, centella, peptides, fermented rice</td></tr>
+  <tr><td>2</td><td><strong>Vital Rich Cream</strong></td><td>Nourishes and smooths</td><td>PDRN, peptides, niacinamide, collagen, PLLA</td></tr>
+  <tr><td>3</td><td><strong>Crystal Ampoule Cream</strong></td><td>Protects and locks it in</td><td>Nourishing lipids, niacinamide, curcumin</td></tr>
+</table>
+
+<h3>The research vs. what Enagic says</h3>
+<h4>What the research says (by ingredient)</h4>
+<ul>
+  <li><strong>PDRN</strong> (DNA fragments, usually from salmon) is one of the most talked-about skincare ingredients right now. Trials show benefits for wound healing and early signs of skin rejuvenation. Most of that research uses injections, not creams, and the trials are small.</li>
+  <li><strong>Hyaluronic acid</strong> draws moisture into the skin. That's why it shows up in so many serums.</li>
+  <li><strong>Niacinamide</strong> (vitamin B3) is a well-known ingredient for evening out skin tone.</li>
+  <li><strong>Curcumin</strong> on skin has early, promising research and a strong safety record.</li>
+</ul>
+<h4>What Enagic says</h4>
+<p>Step 1 gives "multilayered hydration," step 2 helps "smooth fine lines" and "evens tone and brightens," and step 3 uses a delivery system to "enhance the absorption of key ingredients."</p>
+
+<h3>How to talk about it</h3>
+
+<div class="script personal">
+  <div class="script-label">Use this only if it's true for you</div>
+  <p>"Enagic just launched a skincare line, and it's built on the same water I drink every day. It's 3 steps, made with ingredients that are getting a lot of attention in skincare right now, like PDRN and peptides, plus turmeric from Enagic's farms in Okinawa."</p>
+</div>
+
+<div class="script">
+  <div class="script-label">Say it like this</div>
+  <p>"If you already love your skincare routine, this is the one that ties into everything else you're doing with your water and your Ukon."</p>
+</div>
+
+<div class="script">
+  <div class="script-label">A question that opens the door</div>
+  <p>"What's your skincare routine?"</p>
+</div>
+
+<div class="callout cacao">
+  <strong>Don't say</strong>
+  <ul>
+    <li>"It's like getting Sculptra or salmon DNA injections." A cream isn't an injection.</li>
+    <li>"It erases wrinkles."</li>
+    <li>"It's vegan." It contains mink oil, salmon-derived ingredients, beeswax, and collagen.</li>
+  </ul>
+</div>
+
+<h3>Links</h3>
+<div class="link-group">
+  <h4>Official (Enagic)</h4>
+  <ul>
+    <li><a href="https://www.enagic.com/en/product-kangen-beaute" target="_blank" rel="noopener noreferrer">Kangen Beaut&eacute; product page</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ScykSeF7YwE" target="_blank" rel="noopener noreferrer">Official launch video</a></li>
+  </ul>
+</div>
+<div class="link-group">
+  <h4>Distributor explainers</h4>
+  <ul>
+    <li><a href="https://flowquota.com/blog/kangen-beaute/" target="_blank" rel="noopener noreferrer">What Kangen Beaut&eacute; means for distributors</a></li>
+    <li><a href="https://www.kangenwaterusashop.com/blog/kangen-beaute-launch-enagic-usa" target="_blank" rel="noopener noreferrer">US launch overview</a></li>
+  </ul>
+</div>
+<div class="link-group">
+  <h4>Research by ingredient (for your own learning)</h4>
+  <ul>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13453133/" target="_blank" rel="noopener noreferrer">PDRN and polynucleotides for skin rejuvenation, systematic review of trials (2026)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/39645667/" target="_blank" rel="noopener noreferrer">Effectiveness of polynucleotides in aesthetic medicine, systematic review</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/27213821/" target="_blank" rel="noopener noreferrer">Turmeric and skin health, systematic review</a></li>
+  </ul>
+</div>
+
+
+<h2 id="your-story">05 / Your own Ukon story</h2>
+
+<p>The lines marked "only if it's true for you" work best in your own words. Take ten minutes with these prompts and write your answers down somewhere you can find them again.</p>
+
+<ol>
+  <li>Which Ukon products do you use, and when do they fit into your day?</li>
+  <li>What made you try Ukon (or the tea, soap, or Kangen Beaut&eacute;) the first time?</li>
+  <li>What do you like about it now? Think about your routine, how it feels to use, and what you'd miss if you stopped.</li>
+  <li>If a friend asked why you bother with turmeric, what would you tell them over coffee?</li>
+</ol>
+
+<div class="callout honey">
+  <strong>Keep in mind</strong>
+  <p>Share what you've noticed in your own words, and leave out promises about what Ukon will do for someone else's health. Your story is yours, and their experience will be their own.</p>
+</div>
+
+
+<div class="next-step">
+  <div class="label">Need help?</div>
+  <h3>Questions about a product?</h3>
+  <p>Reach out to your coach on Telegram. The rest of our product resources live in the <a href="https://marinasoicher.github.io/go-to-resource-guide/product-resource-guide/">Product Resource Guide</a>.</p>
+</div>
+
+
+<div style="text-align: center; margin: 48px 0 0;">
+  <img src="../email-signature.png" alt="Marina Soicher" style="width: 130px; height: auto; opacity: 0.95;">
+</div>
+<div class="footer">
+  <div class="footer-meta">Ukon Guide &middot; v1.0</div>
+</div>
+
+</body>
+</html>

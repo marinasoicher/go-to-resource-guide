@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>emGuarde Guide / Marina Soicher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Same look as the Product Resource Guide hub (styles trimmed to what this page uses). */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pearl: #FAF8F5;
+    --pearl-deep: #F2EDE5;
+    --pearl-warm: #ECE4D4;
+    --cacao: #2E1B14;
+    --cacao-soft: #4A3329;
+    --cacao-muted: #7A6359;
+    --espresso: #180D00;
+    --sky: #ABCDDD;
+    --sky-light: #DCE9F0;
+    --sky-deep: #7FA8BD;
+    --honey: #CEA435;
+    --honey-light: #F2E5BE;
+    --honey-deep: #A8851F;
+    --rule: #DDD2BF;
+  }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--cacao);
+    background: var(--pearl);
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 64px 80px;
+  }
+
+  @media print {
+    body { padding: 36px; font-size: 13px; background: #fff; }
+    .callout, .code-block, .script { page-break-inside: avoid; }
+  }
+
+  /* COVER */
+  .cover { text-align: center; padding: 44px 0 20px; margin-bottom: 20px; position: relative; }
+  .cover::after { content: ""; display: block; width: 80px; height: 1px; background: var(--sky-deep); margin: 16px auto 0; }
+  .cover .eyebrow { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--honey-deep); margin-bottom: 24px; font-weight: 500; }
+  .cover h1 { font-family: 'Forum', Georgia, serif; font-size: 58px; font-weight: 400; color: var(--cacao); line-height: 1.05; letter-spacing: 1px; margin-bottom: 20px; text-transform: uppercase; }
+  .cover .version { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--honey-deep); border: 1px solid var(--honey-deep); padding: 5px 16px; border-radius: 100px; margin-bottom: 22px; font-weight: 500; }
+  .cover .byline { font-family: 'Montserrat', sans-serif; font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--cacao-soft); margin-bottom: 22px; font-weight: 500; }
+  .cover .subtitle { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: var(--cacao-soft); margin: 0 auto 24px; font-style: italic; font-weight: 300; max-width: 560px; line-height: 1.5; }
+
+  /* HOW TO USE NOTE */
+  .device-note { background: var(--honey-light); border: 1px solid var(--honey); border-radius: 4px; padding: 18px 22px; margin: 0 0 28px; display: flex; gap: 16px; align-items: flex-start; }
+  .device-note-icon { font-size: 24px; line-height: 1; flex-shrink: 0; padding-top: 2px; }
+  .device-note-body strong { display: block; font-family: 'Forum', serif; font-size: 17px; font-weight: 400; color: var(--cacao); margin-bottom: 6px; letter-spacing: 0.2px; }
+  .device-note-body p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--cacao-soft); font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .device-note-body p + p { margin-top: 8px; }
+
+  /* TOC */
+  .toc { background: #FFFFFF; border: 1px solid var(--rule); border-radius: 4px; padding: 28px 36px; margin: 0 0 48px; position: relative; }
+  .toc::before { content: ""; position: absolute; top: -1px; left: 24px; width: 60px; height: 3px; background: var(--sky); }
+  .toc h3 { font-family: 'Montserrat', sans-serif; margin: 0 0 16px; font-size: 11px; color: var(--sky-deep); text-transform: uppercase; letter-spacing: 3.5px; font-weight: 600; }
+  .toc ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 36px; }
+  .toc li { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; color: var(--cacao); margin-bottom: 6px; line-height: 1.4; display: flex; gap: 14px; break-inside: avoid; }
+  .toc li .num { font-family: 'Montserrat', sans-serif; color: var(--honey-deep); font-weight: 600; font-size: 11px; letter-spacing: 1px; min-width: 26px; padding-top: 3px; }
+  .toc li a { color: inherit; text-decoration: none; font-weight: 400; }
+  .toc li a:hover { color: var(--sky-deep); }
+
+  /* TYPOGRAPHY */
+  h2 { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--sky-deep); margin: 48px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); font-weight: 600; }
+  h3 { font-family: 'Forum', Georgia, serif; font-size: 28px; font-weight: 400; color: var(--cacao); margin: 28px 0 10px; line-height: 1.3; letter-spacing: 0.5px; }
+  h4 { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--cacao); text-transform: uppercase; letter-spacing: 1.5px; margin: 18px 0 8px; }
+  p { margin-bottom: 12px; color: var(--cacao); font-size: 16px; }
+  ul, ol { padding-left: 24px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; font-size: 15px; line-height: 1.65; color: var(--cacao); }
+  strong { color: var(--cacao); font-weight: 600; }
+  em { color: var(--cacao-soft); font-style: italic; }
+  .link-group a, p a, li a { color: var(--sky-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .link-group { margin: 18px 0 8px; }
+  .link-group h4 { margin-bottom: 8px; }
+  .link-group ul { padding-left: 22px; margin: 0; }
+  .link-group li { margin-bottom: 4px; }
+
+  /* CALLOUTS */
+  .callout { border-left: 2px solid var(--sky-deep); background: var(--sky-light); padding: 18px 22px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+  .callout.honey { border-left-color: var(--honey-deep); background: var(--honey-light); }
+  .callout.cacao { border-left-color: var(--cacao); background: var(--pearl-deep); }
+  .callout > strong:first-child { font-family: 'Montserrat', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--sky-deep); display: block; margin-bottom: 8px; font-weight: 600; }
+  .callout.honey > strong:first-child { color: var(--honey-deep); }
+  .callout.cacao > strong:first-child { color: var(--cacao); }
+  .callout p { margin: 0; font-size: 15px; line-height: 1.65; font-family: 'Cormorant Garamond', serif; }
+  .callout p + p { margin-top: 10px; }
+  .callout ul { margin: 0; }
+  .callout li { font-size: 15px; }
+
+  /* SCRIPTS (what to say) */
+  .script { background: #FFFFFF; border: 1px solid var(--rule); border-left: 3px solid var(--sky-deep); border-radius: 0 4px 4px 0; padding: 16px 22px; margin: 14px 0; }
+  .script .script-label { font-family: 'Montserrat', sans-serif; font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--sky-deep); font-weight: 600; margin-bottom: 6px; }
+  .script.personal { border-left-color: var(--honey-deep); }
+  .script.personal .script-label { color: var(--honey-deep); }
+  .script p { margin: 0; font-size: 16px; font-style: italic; color: var(--cacao); }
+
+  /* NEXT-STEP CARD */
+  .next-step { background: var(--espresso); color: var(--pearl); border-radius: 4px; padding: 32px 36px; margin: 36px 0; }
+  .next-step .label { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--honey); margin-bottom: 18px; font-weight: 600; }
+  .next-step h3 { font-family: 'Forum', serif; color: var(--pearl); font-size: 34px; margin: 0 0 14px; font-weight: 400; letter-spacing: 0.5px; line-height: 1.15; }
+  .next-step p { color: #DDD2BF; font-size: 16px; line-height: 1.7; margin-bottom: 14px; font-family: 'Cormorant Garamond', serif; }
+  .next-step a { color: var(--honey); }
+
+  /* FOOTER */
+  .footer { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--rule); text-align: center; }
+  .footer-meta { font-family: 'Montserrat', sans-serif; font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--cacao-muted); margin-top: 10px; }
+
+  @media (max-width: 700px) {
+    body { padding: 24px 18px 60px; }
+    .cover { padding: 24px 0 16px; margin-bottom: 16px; }
+    .cover .eyebrow { font-size: 10px; letter-spacing: 3px; margin-bottom: 18px; }
+    .cover h1 { font-size: 36px; letter-spacing: 0.5px; line-height: 1.1; margin-bottom: 16px; }
+    .cover .version { font-size: 9px; letter-spacing: 2.5px; margin-bottom: 18px; }
+    .cover .byline { font-size: 10px; letter-spacing: 2px; margin-bottom: 16px; }
+    .cover .subtitle { font-size: 17px; margin-bottom: 18px; line-height: 1.45; }
+    .device-note { padding: 14px 16px; flex-direction: column; gap: 8px; }
+    .toc { padding: 22px 22px; margin-bottom: 36px; }
+    .toc ol { columns: 1; }
+    .toc li { font-size: 15px; gap: 10px; margin-bottom: 8px; }
+    h2 { font-size: 10px; letter-spacing: 3px; margin: 36px 0 14px; }
+    h3 { font-size: 22px; margin: 22px 0 8px; }
+    h4 { font-size: 11.5px; }
+    p { font-size: 15.5px; }
+    .callout { padding: 14px 16px; margin: 16px 0; }
+    .script { padding: 14px 16px; }
+    .next-step { padding: 24px 22px; margin: 28px 0; }
+    .next-step h3 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     emGUARDE GUIDE (team-facing), part of the Product Resource Guide.
+     Naomi's ask 12/7 (thread 1796682943.441909), built from her two
+     files. Her answers 12/8: spelled emGuarde; team guide only; no
+     prices; keep the candid NCI/WHO framing; first-person lines marked
+     "only if it's true for you" + journal prompts. Two distributor
+     videos with protection claims in their titles left out (AnsEpAjHcCI,
+     xGQ4IkqtUDo), flagged to Naomi.
+     v1.0 (2026-12-08): first draft for Naomi's review. Not linked from
+     the hub or the Go To Guide yet.
+============================================================ -->
+
+<div class="cover">
+  <div class="eyebrow">Product Resource Guide</div>
+  <h1>emGuarde Guide</h1>
+  <div class="version">v1.0 &middot; Draft</div>
+  <div class="byline">By Marina Soicher</div>
+  <p class="subtitle">A small device Enagic made for a calmer space at home and at work. Here's what it is, what's known about it, and how to talk about it with your leads.</p>
+</div>
+
+<div class="device-note">
+  <div class="device-note-icon">&#9733;</div>
+  <div class="device-note-body">
+    <strong>How to use this guide</strong>
+    <p>This page is for you, the team member. Read it so you can answer questions with confidence, especially from skeptical leads. Preview any video before you send it to a lead.</p>
+    <p>We don't make medical claims. Enagic's own page says emGuarde is "designed for personal wellness support only," and breaking that puts your distributor ID at risk. Sell the feeling, not the science. That's how Enagic positions it too.</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h3>What's Inside</h3>
+  <ol>
+    <li><span class="num">01</span> <a href="#what">What it is and how it works</a></li>
+    <li><span class="num">02</span> <a href="#research">The research vs. what Enagic says</a></li>
+    <li><span class="num">03</span> <a href="#talk">How to talk about it</a></li>
+    <li><span class="num">04</span> <a href="#your-story">Your own emGuarde story</a></li>
+    <li><span class="num">05</span> <a href="#links">Links</a></li>
+  </ol>
+</div>
+
+
+<h2 id="what">01 / What it is and how it works</h2>
+
+<p>emGuarde is a small portable device Enagic calls a "personal environmental harmonizing device." It's designed to "support a more balanced space" around you.</p>
+
+<ul>
+  <li>It comes as a set of 2 devices with USB-C chargers, and each one runs up to 72 hours per charge.</li>
+  <li>Each one covers about 9.8 ft across. Two together can cover a room.</li>
+  <li>Enagic's page doesn't explain what the device does to EMF or cite any testing.</li>
+  <li>1-year warranty.</li>
+</ul>
+
+<div class="callout honey">
+  <strong>Prices</strong>
+  <p>Prices change, so they aren't on this page. For the current price, use the tax calculator in your Enagic back office.</p>
+</div>
+
+
+<h2 id="research">02 / The research vs. what Enagic says</h2>
+
+<p>Be straight with yourself and your leads on this one.</p>
+
+<ul>
+  <li>No independent study of emGuarde turned up.</li>
+  <li>The National Cancer Institute says no one has found a way everyday EMF (Wi-Fi, phones, appliances) damages DNA, and studies of Wi-Fi and cell towers show no consistent link to cancer. A small link to childhood leukemia exists only for kids living near very strong power lines, and researchers say even that is unclear.</li>
+  <li>The World Health Organization's EMF Q&amp;A says the same: everyday exposure hasn't been shown to cause harm.</li>
+</ul>
+
+<h4>What Enagic says</h4>
+<p>It's "designed for personal wellness support only," and "individual results may vary."</p>
+
+<div class="callout">
+  <strong>Good to know</strong>
+  <p>A skeptical lead will google this and find the NCI and WHO pages linked below. Read them first so you're never caught off guard.</p>
+</div>
+
+
+<h2 id="talk">03 / How to talk about it</h2>
+
+<div class="script personal">
+  <div class="script-label">Use this only if it's true for you</div>
+  <p>"We're surrounded by phones, Wi-Fi, laptops, all of it, all day. emGuarde is something I keep next to me for peace of mind. It's about creating a calmer space."</p>
+</div>
+
+<div class="script">
+  <div class="script-label">Say it like this</div>
+  <p>"Some people are really drawn to it and some aren't, and that's okay. I'd rather you get it because it feels right to you than because I scared you."</p>
+</div>
+
+<div class="callout cacao">
+  <strong>Don't say</strong>
+  <ul>
+    <li>"It blocks radiation."</li>
+    <li>"It protects you from cancer."</li>
+    <li>"EMF is making you sick."</li>
+  </ul>
+  <p>No fear selling. That isn't who we are.</p>
+</div>
+
+
+<h2 id="your-story">04 / Your own emGuarde story</h2>
+
+<p>If you have an emGuarde, your own experience is the most powerful thing you can share. Take ten minutes with these prompts and write your answers down somewhere you can find them again.</p>
+
+<ol>
+  <li>What drew you to emGuarde in the first place?</li>
+  <li>Where do you keep yours, and when do you use it?</li>
+  <li>How do you feel about your space at home or at work since you started using it?</li>
+  <li>If a friend asked what it is, how would you explain it in two sentences?</li>
+</ol>
+
+<div class="callout honey">
+  <strong>Keep in mind</strong>
+  <p>Share what it means to you in your own words, and leave out promises about what it will do for someone else's health. Your story is yours, and their experience will be their own.</p>
+</div>
+
+
+<h2 id="links">05 / Links</h2>
+
+<div class="link-group">
+  <h4>Official (Enagic)</h4>
+  <ul>
+    <li><a href="https://www.enagic.com/en/product-emguarde" target="_blank" rel="noopener noreferrer">emGuarde product page</a> (battery, coverage, disclaimer)</li>
+    <li><a href="https://information.enagic.com/pdf/Product_Application_Form_EmGuarde_US_Canada_Mexico.pdf" target="_blank" rel="noopener noreferrer">emGuarde application form, US, Canada, and Mexico (PDF)</a></li>
+    <li><a href="https://www.youtube.com/@theofficialenagic" target="_blank" rel="noopener noreferrer">Enagic's official YouTube channel</a></li>
+  </ul>
+</div>
+
+<div class="link-group">
+  <h4>Videos from other distributors (preview before sharing)</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=2_8ti4hU1ZM" target="_blank" rel="noopener noreferrer">emGuarde unboxing</a></li>
+    <li><a href="https://www.youtube.com/watch?v=fNZVkiEKGyc" target="_blank" rel="noopener noreferrer">Enagic emGuarde video (English)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=S0RK4jJgHOs" target="_blank" rel="noopener noreferrer">emGuarde testing with everyday technology</a></li>
+    <li><a href="https://www.youtube.com/watch?v=1JJaliOpXQY" target="_blank" rel="noopener noreferrer">emGuarde Go, the portable version</a> (in Italian)</li>
+  </ul>
+</div>
+
+<div class="link-group">
+  <h4>Background on EMF (for your own learning)</h4>
+  <ul>
+    <li><a href="https://www.cancer.gov/about-cancer/causes-prevention/risk/radiation/electromagnetic-fields-fact-sheet" target="_blank" rel="noopener noreferrer">National Cancer Institute: Electromagnetic Fields and Cancer</a></li>
+    <li><a href="https://www.who.int/news-room/questions-and-answers/item/radiation-electromagnetic-fields" target="_blank" rel="noopener noreferrer">World Health Organization: Radiation and electromagnetic fields Q&amp;A</a></li>
+  </ul>
+</div>
+
+
+<div class="next-step">
+  <div class="label">Need help?</div>
+  <h3>Questions about a product?</h3>
+  <p>Reach out to your coach on Telegram. The rest of our product resources live in the <a href="https://marinasoicher.github.io/go-to-resource-guide/product-resource-guide/">Product Resource Guide</a>.</p>
+</div>
+
+
+<div style="text-align: center; margin: 48px 0 0;">
+  <img src="../email-signature.png" alt="Marina Soicher" style="width: 130px; height: auto; opacity: 0.95;">
+</div>
+<div class="footer">
+  <div class="footer-meta">emGuarde Guide &middot; v1.0</div>
+</div>
+
+</body>
+</html>
